@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Çay Ocağı</title>
+<meta name="theme-color" content="#2a0b06">
+<meta name="description" content="Kendi çay ocağını işlet: çay dök, oralet karıştır, Türk kahvesi pişir, ocağını büyüt.">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Çay Ocağı">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- açılış -->
+<div id="splash" class="screen">
+  <div class="splashIn">
+    <div id="splashLogo" class="logo big"></div>
+    <h1 class="word">Çay <span>Ocağı</span></h1>
+    <p class="tag">Mahallenin en tatlı ocağı</p>
+    <div class="load"><i></i></div>
+  </div>
+</div>
+
+<!-- ana sayfa -->
+<div id="home" class="screen" hidden>
+  <svg id="homeWall" class="wall" viewBox="0 0 400 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <button class="iconBtn soundBtn" id="hSound" aria-label="Sesi aç veya kapat"></button>
+  <div class="homeIn">
+    <div id="homeLogo" class="logo"></div>
+    <h1 class="word">Çay <span>Ocağı</span></h1>
+    <p class="sub" id="hSub"></p>
+    <p class="rank" id="hRank"></p>
+    <button class="btn" id="hPlay">Oyna</button>
+    <button class="btn alt mapBtn" id="hMap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="2"/></svg>Seviyeler ve kilitler</button>
+    <div class="row2">
+      <button class="btn alt" id="hShop">Dükkân</button>
+      <button class="btn alt" id="hHow">Nasıl oynanır?</button>
+    </div>
+    <button class="btn install" id="hInstall"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v7m-3-3 3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Telefonuna ekle</button>
+    <a class="siteLink" href="../index.html">← Çay Ocağı sitesi</a>
+  </div>
+</div>
+
+<!-- oyun -->
+<div id="game" class="screen" hidden>
+  <header class="hud">
+    <button class="iconBtn" id="bPause" aria-label="Duraklat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></svg></button>
+    <span class="pill" id="hLv">Sv. 1</span>
+    <div class="goal" aria-label="Hedef"><i id="gFill"></i><b class="st1">★</b><b class="st2">★</b><b class="st3">★</b><span id="gTx">0 / 100 ₺</span></div>
+    <span class="pill" id="hTime">1:30</span>
+  </header>
+  <main id="scene">
+    <svg id="wall" class="wall" viewBox="0 0 400 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <div id="tables" aria-label="Masalar"></div>
+  </main>
+  <footer>
+    <button class="st" id="stPot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M35 26q6-2 9-8l1.5 1.5q-3 8-10 10z" fill="#b0261a"/><path d="M13 23q-8 0-8 6t8 6" fill="none" stroke="#7a160d" stroke-width="3"/><ellipse cx="24" cy="29" rx="13" ry="11" fill="#d2351d"/><ellipse cx="24" cy="18.5" rx="7" ry="2.2" fill="#d2351d"/><circle cx="24" cy="15.5" r="2" fill="#2a0b06"/><circle cx="19" cy="28" r="1.2" fill="#fff"/><circle cx="28" cy="31" r="1.2" fill="#fff"/><circle cx="24" cy="25" r="1.2" fill="#fff"/></svg><span class="stx"><b id="potT">Taze</b><small id="potS">8 bardak</small><span class="bar"><i id="potBar"></i></span></span></button>
+    <button class="st" id="stWash"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30h32l-3 12H11z" fill="#8d979f"/><rect x="6" y="27" width="36" height="4" rx="2" fill="#c9d1d7"/><path d="M19 8h10l-1 5q-3 4 0 8l1 6H19l1-6q3-4 0-8z" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="1.3"/><circle cx="34" cy="14" r="3" fill="none" stroke="#bfe3ff" stroke-width="1.3"/><circle cx="38" cy="21" r="2" fill="none" stroke="#bfe3ff" stroke-width="1.3"/></svg><span class="stx"><b id="washT">4 temiz</b><small id="washS">Kirli yok</small><span class="bar"><i id="washBar" style="width:0"></i></span></span></button>
+  </footer>
+</div>
+
+<div id="toast" role="status"></div>
+<div id="ustaSay" aria-live="polite"></div>
+<div id="banner" aria-live="polite"><b id="bnBig"></b><span id="bnSmall"></span></div>
+
+<!-- servis ekranı -->
+<div id="pour" hidden>
+  <canvas id="pc"></canvas>
+  <div id="pInfo"><span id="pAv"></span><span><small id="pName"></small><b id="pOrd"></b><small id="pEx"></small></span></div>
+  <div id="pMsg"><b id="pBig"></b><span id="pSmall"></span></div>
+  <div id="pHint"></div>
+  <div id="tray"></div>
+  <div id="demoCap" aria-live="polite"></div>
+  <button id="demoSkip" hidden>Demoyu geç ✕</button>
+  <span class="demoTag">DEMO</span>
+</div>
+<div id="ghost" hidden></div>
+
+<!-- seviye girişi -->
+<div class="ov" id="intro" hidden>
+  <div class="box">
+    <p class="kick" id="iKick">Seviye 1</p>
+    <h2 id="iTitle">Ocağı aç!</h2>
+    <button class="newCard" id="iNew" hidden><span class="nIc" id="iNewIc"></span><span class="nTx"><small>Bu seviyede yeni</small><b id="iNewAd"></b><span id="iNewLead"></span><em>Nasıl yapılır? ▶</em></span></button>
+    <p id="iNews"></p>
+    <div class="seaWrap"><small>Mevsim</small><div class="seaPick" id="iSea"></div><p class="seaNote" id="iSeaNote"></p></div>
+    <div class="goalCard"><b id="iGoal">Hedef 115 ₺</b><span id="iStars"></span></div>
+    <button class="btn" id="iGo">Ocağı aç</button>
+    <button class="btn alt" id="iHome">Ana sayfa</button>
+  </div>
+</div>
+
+<!-- kilit / eğitim -->
+<div class="ov" id="tut" hidden>
+  <div class="box">
+    <p class="kick" id="tKick">Tebrikler! Yeni kilit açıldı</p>
+    <div class="tHead"><span class="nIc big" id="tIcon"></span><h2 id="tTitle"></h2></div>
+    <p id="tLead"></p>
+    <ol class="tSteps" id="tSteps"></ol>
+    <button class="btn" id="tDemo">▶ Demoyu izle</button>
+    <button class="btn alt" id="tGo">Anladım, başla</button>
+    <button class="btn alt" id="tBack" hidden>Seviyelere dön</button>
+  </div>
+</div>
+
+<!-- kahve falı -->
+<div class="ov" id="falOv" hidden>
+  <div class="box falBox">
+    <p class="kick" id="fKick">Kahve falı</p>
+    <div class="falCup" id="fCup"></div>
+    <p class="falTx" id="fTx"></p>
+    <button class="btn" id="fBtn" data-st="0">Fincanı çevir</button>
+  </div>
+</div>
+
+<!-- seviye haritası -->
+<div class="ov" id="map" hidden>
+  <div class="box">
+    <h2>Seviyeler</h2>
+    <p>Her seviyede yeni bir şey açılır. Açık seviyeye dokun: nasıl yapıldığını gör, yeniden oyna.</p>
+    <div class="lvGrid" id="mList"></div>
+    <div class="row2"><button class="btn alt" id="mFirst">Seviye 1'den oyna</button><button class="btn alt" id="mReset">İlerlemeyi sıfırla</button></div>
+    <button class="btn alt" id="mClose">Kapat</button>
+  </div>
+</div>
+
+<!-- duraklat -->
+<div class="ov" id="pause" hidden>
+  <div class="box">
+    <h2>Mola</h2>
+    <p>Çaylar soğumaz, müşteriler bekler. Hazır olunca devam et.</p>
+    <button class="btn" id="paGo">Devam et</button>
+    <button class="btn alt tog" id="paSfx">Ses efektleri</button>
+    <button class="btn alt tog" id="paAmb">Kahvehane uğultusu</button>
+    <button class="btn alt tog" id="paTalk">Sohbet sesleri</button>
+    <button class="btn alt" id="paRestart">Seviyeyi baştan al</button>
+    <button class="btn alt" id="paHome">Ana sayfaya dön</button>
+  </div>
+</div>
+
+<!-- seviye sonu -->
+<div class="ov" id="end" hidden>
+  <div class="box">
+    <p class="kick" id="eKick">Seviye 1</p>
+    <h2 id="eTitle">Seviye tamam!</h2>
+    <div class="stars" id="eStars"></div>
+    <div class="sum">
+      <div><b id="eServed">0</b><small>servis</small></div>
+      <div><b id="eAngry">0</b><small>kızgın</small></div>
+      <div><b id="eEarn">0</b><small>₺ kazanç</small></div>
+    </div>
+    <p class="scoreLine" id="eScore"></p>
+    <div class="crit" id="eBreak"></div>
+    <div class="why" id="eWhy"></div>
+    <div class="unlCard" id="eUnl" hidden><span class="nIc" id="eUnlIc"></span><span class="nTx"><small>🔓 Kilit açıldı</small><b id="eUnlAd"></b><span id="eUnlSub"></span></span></div>
+    <p class="shopNew" id="eShopNew" hidden></p>
+    <p id="eNote"></p>
+    <button class="btn" id="eNext">Sonraki seviye</button>
+    <div class="row2"><button class="btn alt" id="eShop">Dükkân</button><button class="btn alt" id="eHome">Ana sayfa</button></div>
+    <textarea id="shareTx" readonly aria-label="Paylaşım metni"></textarea>
+    <button class="btn alt" id="bCopy">Sonucu kopyala</button>
+  </div>
+</div>
+
+<!-- dükkân -->
+<div class="ov" id="shop" hidden>
+  <div class="box">
+    <h2>Dükkân</h2>
+    <p>Kasada <b id="sCash">0</b> ₺. Dekorlar ocağı güzelleştirir ve kalıcı bonus verir.</p>
+    <div class="tabs" role="tablist"><button class="tab on" id="tDeco" role="tab">Dekor</button><button class="tab" id="tEq" role="tab">Ekipman</button><button class="tab" id="tOcak" role="tab">Ocak</button></div>
+    <div class="shopList" id="sList"></div>
+    <button class="btn" id="sClose">Kapat</button>
+  </div>
+</div>
+
+<!-- nasıl oynanır -->
+<div class="ov" id="how" hidden>
+  <div class="box">
+    <h2>Nasıl oynanır?</h2>
+    <ul class="howList">
+      <li><b>Masaya dokun,</b> içeceği sen hazırla. Çayda demlik kesik çizgiye, su dolum çizgisine.</li>
+      <li><b>Oralet:</b> tepsiden siparişteki tozdan 2 kaşık koy (portakal, kuşburnu, elma), suyu dök, sonra ekrana hızlı hızlı dokunup karıştır.</li>
+      <li><b>Türk kahvesi:</b> tepsiden 2 kaşık kahve ve siparişe göre şeker koy (sade 0, orta 1, şekerli 2). Basılı tutup pişir, köpük çizgiye gelince bırak.</li>
+      <li><b>Simit, poğaça, lokum, su:</b> siparişte sarı etiketle görünür. Servis ekranında içeceği hazırlamaya başlamadan <b>önce</b> tepsiden koy; "İstiyor" yazan ikrama dokunman yeterli.</li>
+      <li><b>Demlik</b> bayatlar ve biter, tezgâhtan yeniden demle. <b>Boş bardakları</b> topla, yıka.</li>
+      <li><b>Kombo:</b> art arda iyi servis bahşişi 2 katına kadar çıkarır.</li>
+      <li><b>Kötü içecek</b> verirsen müşteri içmez, kızıp gider; malzeme parası kasandan çıkar.</li>
+    </ul>
+    <h3 class="howH">Yıldızlar nasıl verilir?</h3>
+    <p class="starInfo">Yıldız puanınız; siparişleri doğru hazırlamanıza, müşterilere zamanında servis yapmanıza ve siparişleri eksiksiz tamamlamanıza göre belirlenir. Daha yüksek puan almak için müşteri memnuniyetini ön planda tutun!</p>
+    <div class="critTbl">
+      <div><b>Kazanç hedefi</b><span>Seviyeyi geçmek için şart. Hedefi tutturamazsan yıldız yok.</span></div>
+      <div><b>Doğru hazırlık · 40 puan</b><span>Çizgilere yakın dökmek, doğru toz, kahve ve şeker, iyi karıştırma, kıvamında köpük.</span></div>
+      <div><b>Zamanında servis · 30 puan</b><span>Beklemekten sıkılıp giden her müşteri puan götürür.</span></div>
+      <div><b>Eksiksiz servis · 30 puan</b><span>Beğenilmeyen içecek, taşırma ve eksik ikram puan götürür.</span></div>
+      <div class="stRow"><span>★ hedefi geç</span><span>★★ 65 puan</span><span>★★★ 85 puan</span></div>
+    </div>
+    <button class="btn" id="howClose">Anladım</button>
+  </div>
+</div>
+
+<!-- telefona ekle -->
+<div class="ov" id="inst" hidden>
+  <div class="box">
+    <h2>Telefonuna ekle</h2>
+    <p id="instLead">Çay Ocağı'nı ana ekrana ekleyince uygulama gibi tam ekran açılır, internetsiz de oynanır.</p>
+    <div id="instSteps"></div>
+    <p class="note" id="instNote"></p>
+    <button class="btn" id="instClose">Tamam</button>
+  </div>
+</div>
+
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
