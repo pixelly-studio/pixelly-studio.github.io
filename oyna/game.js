@@ -474,8 +474,8 @@ function pourEval(){
   const p=D.pour,c=p.t.c,lvl=levelOf(p.vol+(p.ice||0)),e=lvl-fT();
   if(p.kind==='cay'&&p.phase==='p1'){const e1=lvl-levelOf(c.d);p.s1=pts(e1);pmsg(verdict(e1,'dem'));p.phase='gap';p.timer=.5;p.next='p2'}
   else if(p.kind==='cay'){const q=(p.s1+pts(e))/100;p.q=q;pmsg(q>=.94?'Tavşan kanı!':q>=.7?'Eline sağlık':q>=.4?'İçilir':'Bunu mu içeceğim?',p.stale?'Demlik bayat, bahşiş yarıya düşer':'');finishPrep(.9)}
-  else if(p.kind==='oralet'){p.s1=pts(e);pmsg(verdict(e,'fill'),'Şimdi karıştır!');p.phase='stir';p.stirT=2.6;hint('Hızlı hızlı dokun · karıştır!')}
-  else if(p.kind==='ayran'){p.s1=pts(e);pmsg(verdict(e,'fill'),'Şimdi köpürt!');p.phase='stir';p.stirT=2.6;hint('Hızlı hızlı dokun · köpürt!')}
+  else if(p.kind==='oralet'){p.s1=pts(e);pmsg(verdict(e,'fill'),'Şimdi karıştır!');p.phase='stir';p.stirT=4.5;if(!D.demo)$('pHint').textContent='Hızlı hızlı dokun · karıştır! 0/8'}
+  else if(p.kind==='ayran'){p.s1=pts(e);pmsg(verdict(e,'fill'),'Şimdi köpürt!');p.phase='stir';p.stirT=4.5;if(!D.demo)$('pHint').textContent='Hızlı hızlı dokun · köpürt! 0/8'}
   else if(ICE(p.kind)){const g=p.kind==='buzcay'?'limon':'nane',f=fillPts(e,70),bp=p.buz===c.buz?20:Math.abs(p.buz-c.buz)===1?10:0,np=(!!p[g]===!!c[g])?10:0;p.q=(f+bp+np)/100;
     const n=[];if(p.buz!==c.buz)n.push(`${c.buz} buz istemişti`);if(!!p[g]!==!!c[g])n.push(c[g]?(g==='nane'?'naneyi unuttun':'limonu unuttun'):(g==='nane'?'nane istememişti':'limon istememişti'));pmsg(p.q>=.9?'Buz gibi, mis gibi!':verdict(e,'fill'),n.join(' · '));finishPrep(1)}
   else if(p.kind==='gazoz'){p.q=fillPts(e,100)/100;pmsg(p.q>=.9?'Köpüğü tam kıvamında!':verdict(e,'fill'));finishPrep(.9)}
@@ -492,11 +492,11 @@ function sprinkle(x,n){const p=D.pour;const lvl=levelOf(p.vol),r=gx(lvl)*.8;x=Ma
   const now=performance.now(),y=yOf(lvl);for(let i=0;i<n;i++){const tx=Math.max(cx-r,Math.min(cx+r,x+(Math.random()-.5)*r*.7));p.cin.push({x0:x+(Math.random()-.5)*8,tx,ty:y+(Math.random()-.5)*5,born:now+i*10,d:200+Math.random()*120,s:1+Math.random()*1.1})}if(p.cin.length>500)p.cin.splice(0,p.cin.length-500)}
 function serveSteep(){const p=D.pour;if(p.phase!=='steep')return;const s=p.steep,sp=Math.round(50*Math.max(0,1-Math.abs(s-.68)/.3)),fac=p.ihl<=2?1:.85;p.q=(p.s1+sp)/100*fac;pmsg(sp>=40?'Tam demini almış!':s<.68?'Açık kaldı, demlenmemiş':'Fazla bekledi, acılaştı',p.ihl>2?'Ihlamur fazla, çok koyu':'');finishPrep(.9)}
 function finishPrep(t){const p=D.pour;p.phase='gap';p.timer=t;p.next='serve';hint('');document.querySelectorAll('#tray .ti').forEach(b=>b.disabled=true)}
-function stirDone(){const p=D.pour,s=Math.min(50,Math.round(p.stir/10*50));
-  if(p.kind==='ayran'){p.q=(p.s1+s)/100;pmsg(p.stir>=10?'Köpük köpük!':p.stir>=6?'Biraz köpürdü':'Köpüksüz ayran');finishPrep(1);return}
+function stirDone(){const p=D.pour,s=Math.min(50,Math.round(p.stir/8*50));
+  if(p.kind==='ayran'){p.q=(p.s1+s)/100;pmsg(p.stir>=8?'Köpük köpük!':p.stir>=5?'Biraz köpürdü':'Köpüksüz ayran');finishPrep(1);return}
   const f=p.t.c.fl,right=p.toz[f.k]||0,wrong=tozTot(p)-right;
   let fac=1,note='';if(wrong>0){fac=.3;note=`Ben ${f.sub} istemiştim!`}else if(right<TOZ_KASIK){fac=.8;note='Toz az, biraz su gibi'}else if(right>TOZ_KASIK){fac=.8;note='Toz fazla, çok koyu'}
-  p.q=(p.s1+s)/100*fac;pmsg(p.stir>=10?'Tıkır tıkır karıştı!':p.stir>=6?'Biraz topak kaldı':'Dibi toz dolu',note);finishPrep(1.1)}
+  p.q=(p.s1+s)/100*fac;pmsg(p.stir>=8?'Tıkır tıkır karıştı!':p.stir>=5?'Biraz topak kaldı':'Dibi toz dolu',note);finishPrep(1.1)}
 function liqCol(p){switch(p.kind){case'buzcay':return[184,96,38];case'boza':return[214,178,108];case'adacayi':return mix([226,232,200],[150,150,70],Math.min(1,p.steep||0));case'limonata':return[242,220,95];case'ayran':return[248,246,240];case'gazoz':return[226,236,206];case'sahlep':return[238,224,196];case'ihlamur':return mix([232,234,206],[184,140,52],Math.min(1,p.steep||0))}return[200,200,200]}
 function colorOf(p){return p.kind==='cay'?teaRGB(p.dem/p.vol,p.stale):p.kind==='oralet'?(p.oc||ocol(p)).c2:p.kind==='kahve'?hx('#4a2c18'):liqCol(p)}
 function nextPerson(t){const nx=(t.party||[]).find(x=>!x.done);if(nx){t.c=nx;renderTable(t);return true}return false}
@@ -530,7 +530,7 @@ function pourTick(dt){
     if(p.vol+(p.ice||0)+p.foam*.6>1)spillNow([p.kind==='gazoz'?'Köpük taştı!':'Taştı!','Bardak bulaşığa gitti']);
     if(p.kind==='gazoz'){if(p.hold)p.idle=0;else if(p.held)p.idle=(p.idle||0)+dt}
     if(D.pour&&p.phase!=='gap'&&p.held&&!p.hold&&p.flow<mx*.01&&(p.kind!=='gazoz'||(p.foam<.02&&p.idle>1.8))){p.flow=0;Snd.pour(0);pourEval()}
-  }else if(p.phase==='stir'){p.stirT-=dt;if(p.stir>=10||p.stirT<=0)stirDone()}
+  }else if(p.phase==='stir'){p.stirT-=dt;if(p.stir>=8||p.stirT<=0)stirDone()}
   else if(p.phase==='top'){if(p.sh){p.cinA=Math.min(1,p.cinA+dt*.4);p.kick=Math.max(p.kick,.8);p.spT=(p.spT||0)-dt;if(p.spT<=0){p.spT=.05;sprinkle(p.px,3)}if(Math.random()<dt*7)Snd.sugar();if(p.cinA>=1){p.sh=false;p.relT=performance.now()}}
     else if(p.relT&&performance.now()-p.relT>650)serveTop()}
   else if(p.phase==='steep'){p.steep+=dt/STEEP_S[p.kind]*Math.min(1.15,p.rate);
@@ -548,7 +548,7 @@ function pourTick(dt){
   if(D.pour){p.kick*=Math.exp(-dt/.25);p.ang+=dt*(1.5+p.kick*14);p.pv+=(((p.hold||p.flow>.002)?1:0)-p.pv)*Math.min(1,dt*8);drawPour(performance.now())}
 }
 function pressPour(){const p=D&&D.pour;if(!p||(paused&&!D.demo))return;
-  if(p.phase==='stir'){p.stir++;p.kick=1;Snd.stir();return}
+  if(p.phase==='stir'){p.stir++;p.kick=1;Snd.stir();if(!D.demo)$('pHint').textContent=(p.kind==='ayran'?'Köpürt! ':'Karıştır! ')+Math.min(p.stir,8)+'/8';return}
   if(p.phase==='steep'){serveSteep();return}
   if(p.phase==='top'){if(p.relT)return;p.sh=true;p.kick=1;return}
   if(p.phase==='gap')return;
@@ -627,7 +627,7 @@ function drawPour(time){
     ctx.strokeStyle='#c62d1f';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(cx,sy,gw*1.12,gw*.23,0,0,Math.PI*2);ctx.stroke();
     ctx.fillStyle='#ece4da';ctx.beginPath();ctx.ellipse(cx,sy,gw*.62,gw*.12,0,0,Math.PI*2);ctx.fill()}
   p.given.forEach(k=>drawEx(k,k==='simit'||k==='gullac'?cx-gw*.95:cx+gw*.95,sy+gw*.42,gw*.75));
-  const ice=p.ice||0,tot=p.vol+ice,lvl=levelOf(tot),sf=Math.min(1,p.stir/10);
+  const ice=p.ice||0,tot=p.vol+ice,lvl=levelOf(tot),sf=Math.min(1,p.stir/8);
   const ratio=p.vol>0?p.dem/p.vol:1,oc=p.kind==='oralet'?(p.oc||ocol(p)):null,col=p.kind==='oralet'?mix(oc.c1,oc.c2,.25+.75*sf):p.kind==='cay'?teaRGB(ratio,p.stale):liqCol(p);
   if(p.spillT>=0){const k=Math.min(1,p.spillT*1.6);ctx.fillStyle=rgb(col,.85);ctx.beginPath();ctx.ellipse(cx,sy,gw*(.6+.5*k),gw*(.11+.1*k),0,0,Math.PI*2);ctx.fill()}
   ctx.fillStyle='rgba(255,255,255,.2)';ctx.beginPath();ctx.roundRect(cx-gx(0)*1.06,by,gx(0)*2.12,baseH,[0,0,8,8]);ctx.fill();

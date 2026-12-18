@@ -130,7 +130,7 @@ footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;paddi
 /* kartlar */
 .ov{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:16px 14px calc(14px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom)));background:linear-gradient(rgba(20,5,2,.45),rgba(20,5,2,.9) 60%);z-index:20}
 #shop,#how,#inst{z-index:22}
-.box{width:100%;max-width:460px;background:var(--box);border:1px solid var(--line);border-radius:24px;padding:20px 20px 16px;box-shadow:0 20px 50px rgba(0,0,0,.5);max-height:calc(100dvh - 32px);overflow:auto;animation:up .3s ease-out}
+.box{width:100%;max-width:460px;background:var(--box);border:1px solid var(--line);border-radius:24px;padding:20px 20px 16px;box-shadow:0 20px 50px rgba(0,0,0,.5);max-height:100%;min-height:0;overflow:auto;animation:up .3s ease-out}
 @keyframes up{from{transform:translateY(30px);opacity:0}}
 .box h2{font-size:36px;line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
 .box p{margin:0 0 10px;color:var(--mute)}
@@ -305,3 +305,5 @@ footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;paddi
 html.nbadge footer{padding-bottom:calc(68px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom)))}
 html.nbadge .ov{padding-bottom:calc(72px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom)))}
 html.nbadge .homeIn{padding-bottom:calc(72px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom)))}
+html.nbadge #tray{bottom:calc(66px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom)))}
+html.nbadge #pHint{bottom:calc(168px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom)))}
