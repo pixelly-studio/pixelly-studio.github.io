@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.pixellystudio.cayocagi",
+      "sha256_cert_fingerprints": [
+        "13:B2:10:FB:88:6C:E0:41:83:D7:44:F4:AD:81:4B:3F:97:2A:11:53:73:3C:B3:78:C3:21:18:E7:0F:E0:54:8A",
+        "D0:6F:41:AF:B5:61:E1:EB:31:65:4E:90:69:3D:53:46:18:51:F1:B2:CA:0C:08:C0:B9:F8:D6:4F:BB:E6:CB:17"
+      ]
+    }
+  }
+]

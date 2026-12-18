@@ -1,0 +1,108 @@
+/* VOICE: sıcak, esprili mahalle kahvehanesi; tabelası kocaman, çayı tavşan kanı.
+   IDEA: kahvehane vitrini — tezgâhta duran telefonlarda oyunun kendisi.
+   PICTURE: üstte buharı tüten sevimli bardak logosu, yanında oyundan gerçek ekranlar telefon çerçevesinde.
+   COLOUR and TYPE: demlik kahvesi zemin, tavşan kanı kırmızısı, kehribar vurgu, porselen beyazı; Baloo 2.
+   LAYOUT: tek sütun telefon; geniş ekranda başlık solda, telefonlar sağda; özellikler sırayla; kurulum, SSS, alt bilgi. */
+:root{color-scheme:dark;--bg:#2a0b06;--bg2:#3a1209;--ink:#fff3e4;--mute:#e6c9b0;--red:#d2351d;--amb:#f5a836;--card:rgba(255,236,214,.07);--line:rgba(255,236,214,.16)}
+:root[data-theme=light]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--amb)}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1140px;margin:0 auto;padding:0 max(18px,4vw)}
+
+/* üst menü */
+.nav{position:sticky;top:0;z-index:10;background:rgba(28,6,3,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:12px;min-height:60px;padding-top:env(safe-area-inset-top)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:21px;color:var(--ink);text-decoration:none;flex:1;white-space:nowrap}
+.brand svg{width:34px;height:34px}
+.brand span{color:var(--amb)}
+.nav a.lnk{color:var(--mute);text-decoration:none;font-weight:700;padding:8px 6px}
+.nav a.lnk:hover{color:var(--ink)}
+@media(max-width:600px){.nav a.lnk{display:none}}
+
+/* düğmeler */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border:0;border-radius:16px;font:800 19px/1 "Baloo 2",system-ui,sans-serif;color:#2a0b06;background:var(--amb);text-decoration:none;cursor:pointer;box-shadow:0 5px 0 #b9741a;transition:transform .08s}
+.btn:active{transform:translateY(2px);box-shadow:0 3px 0 #b9741a}
+.btn.sm{min-height:44px;padding:0 16px;font-size:16px;box-shadow:0 3px 0 #b9741a}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn svg{width:22px;height:22px}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* hero */
+.hero{position:relative;padding:clamp(28px,5vw,64px) 0 clamp(40px,6vw,80px);background:radial-gradient(70% 60% at 70% 30%,#7a2a14 0,transparent 70%),radial-gradient(60% 50% at 10% 0,#4a170c 0,transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
+@media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.heroLogo{width:132px;height:132px;margin-bottom:4px}
+.heroLogo .steam{animation:steam 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+.heroLogo .s2{animation-delay:.6s}.heroLogo .s3{animation-delay:1.2s}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}40%{opacity:.85}100%{opacity:0;transform:translateY(-10px)}}
+h1{font-size:clamp(46px,8vw,76px);line-height:1;margin:0 0 12px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h1 span{color:var(--amb)}
+.lead{font-size:clamp(18px,2.3vw,21px);color:var(--mute);max-width:34em;margin:0 0 22px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center}
+.small{color:var(--mute);font-size:15px;margin-top:14px}
+.phones{position:relative;height:clamp(420px,62vw,600px);max-width:520px;width:100%;margin:0 auto}
+.phone{position:absolute;width:52%;border-radius:34px;padding:9px;background:#120403;box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 0 0 2px #3a2a24}
+.phone img{border-radius:26px;width:100%}
+.phone.a{left:2%;top:4%;transform:rotate(-6deg);z-index:2}
+.phone.b{right:2%;top:12%;transform:rotate(5deg)}
+
+/* şerit */
+.strip{background:var(--amb);color:#2a0b06}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-top:18px;padding-bottom:18px;text-align:center}
+.strip b{display:block;font-size:clamp(28px,5vw,40px);line-height:1;font-weight:800}
+.strip span{font-weight:700;font-size:15px}
+@media(max-width:520px){.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* özellikler */
+section{padding:clamp(44px,7vw,88px) 0}
+h2{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 10px;font-weight:800;text-wrap:balance}
+.secLead{color:var(--mute);max-width:40em;margin:0 0 30px}
+.feat{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:center;padding:26px 0;border-top:1px solid var(--line)}
+.feat:first-of-type{border-top:0}
+@media(min-width:760px){.feat{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:48px}.feat.rev{grid-template-columns:minmax(0,1fr) minmax(0,300px)}.feat.rev .shot{order:2}}
+.shot{max-width:300px;margin:0 auto;border-radius:30px;padding:8px;background:#120403;box-shadow:0 20px 40px rgba(0,0,0,.45)}
+.shot img{border-radius:23px}
+.feat h3{font-size:clamp(26px,3.6vw,34px);line-height:1.1;margin:0 0 8px;font-weight:800}
+.feat p{color:var(--mute);margin:0 0 10px;max-width:34em}
+.feat ul{margin:0;padding-left:20px;color:var(--ink)}
+.feat li{margin:3px 0}
+.tagk{display:inline-block;font-weight:800;color:#2a0b06;background:var(--amb);border-radius:99px;padding:0 12px;font-size:14px;margin-bottom:8px}
+
+/* kurulum */
+.install{background:linear-gradient(#3a1209,#2a0b06)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:20px}
+@media(min-width:760px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.card h3{margin:0 0 6px;font-size:24px}
+.card ol{margin:0;padding-left:22px}
+.card li{margin:6px 0}
+.note{color:var(--mute);font-size:15px;margin-top:14px}
+
+/* SSS */
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:10px 0;padding:0 18px}
+summary{min-height:56px;display:flex;align-items:center;font-weight:800;font-size:19px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font-size:26px;color:var(--amb);padding-left:12px}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 16px;color:var(--mute)}
+
+/* son çağrı ve alt bilgi */
+.final{text-align:center}
+.final .heroLogo{margin:0 auto 6px}
+.final p{color:var(--mute);margin:0 auto 22px;max-width:30em}
+footer{border-top:1px solid var(--line);padding:24px 0 calc(24px + env(safe-area-inset-bottom));color:var(--mute);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+footer a{color:var(--mute);text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+footer a:hover{color:var(--ink)}
+footer .sp{flex:1}
+
+/* metin sayfası (gizlilik) */
+.doc{max-width:720px;margin:0 auto;padding:clamp(28px,5vw,56px) max(18px,4vw)}
+.doc h1{font-size:clamp(38px,6vw,54px)}
+.doc h2{font-size:26px;margin:28px 0 6px}
+.doc p,.doc li{color:var(--mute)}
+.doc .upd{font-size:15px}
