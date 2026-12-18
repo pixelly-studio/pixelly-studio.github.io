@@ -1,5 +1,5 @@
 // Çay Ocağı — site ve oyun için çevrimdışı önbellek
-const V = 'cay-ocagi-site-v16';
+const V = 'cay-ocagi-site-v17';
 const CORE = ['./', 'index.html', 'site.css', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
   'oyna/', 'oyna/index.html', 'oyna/style.css', 'oyna/game.js', 'oyna/audio.js', 'gizlilik/'];
 self.addEventListener('install', e => {
