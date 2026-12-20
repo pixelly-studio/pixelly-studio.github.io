@@ -2,6 +2,8 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Çay Ocağı</title>
 <meta name="theme-color" content="#2a0b06">
@@ -13,8 +15,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Çay Ocağı">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/baloo.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -140,7 +141,6 @@
     <button class="btn" id="paGo">Devam et</button>
     <button class="btn alt tog" id="paSfx">Ses efektleri</button>
     <button class="btn alt tog" id="paAmb">Kahvehane uğultusu</button>
-    <button class="btn alt tog" id="paTalk">Sohbet sesleri</button>
     <button class="btn alt" id="paRestart">Seviyeyi baştan al</button>
     <button class="btn alt" id="paHome">Ana sayfaya dön</button>
   </div>
@@ -161,6 +161,7 @@
     <div class="crit" id="eBreak"></div>
     <div class="why" id="eWhy"></div>
     <div class="unlCard" id="eUnl" hidden><span class="nIc" id="eUnlIc"></span><span class="nTx"><small>🔓 Kilit açıldı</small><b id="eUnlAd"></b><span id="eUnlSub"></span></span></div>
+    <div class="adv" id="eAdv" hidden></div>
     <p class="shopNew" id="eShopNew" hidden></p>
     <p id="eNote"></p>
     <button class="btn" id="eNext">Sonraki seviye</button>

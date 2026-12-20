@@ -307,3 +307,45 @@ html.nbadge .ov{padding-bottom:calc(72px + var(--safe-area-inset-bottom,env(safe
 html.nbadge .homeIn{padding-bottom:calc(72px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom)))}
 html.nbadge #tray{bottom:calc(66px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom)))}
 html.nbadge #pHint{bottom:calc(168px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom)))}
+
+/* 20 Ara: mevsim havası, gezen kedi, davulcu, ustanın tavsiyesi */
+#scene::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:4}
+#scene[data-sea=kis]::after{background:radial-gradient(55% 38% at 62% 18%,rgba(255,140,40,.16),transparent 70%),linear-gradient(rgba(150,180,230,.15),rgba(120,150,210,.15))}
+#scene[data-sea=yaz]::after{background:linear-gradient(170deg,rgba(255,238,170,.28),rgba(255,214,120,.08) 60%,rgba(255,214,120,.04))}
+#scene[data-sea=sonbahar]::after{background:linear-gradient(rgba(190,110,50,.08),rgba(120,90,70,.10))}
+#scene[data-sea=ilkbahar]::after{background:linear-gradient(rgba(200,240,180,.07),transparent)}
+#scene[data-sea=ramazan]::after{background:radial-gradient(70% 40% at 50% 0,rgba(255,210,110,.12),transparent 70%)}
+.cat{position:absolute;bottom:6px;left:40%;width:64px;height:44px;padding:0;border:0;background:none;cursor:pointer;z-index:5;transition:left 3s linear;transform:translateX(-50%)}
+.cat svg{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+.cat.l svg{transform:scaleX(-1)}
+.cat .tail{transform-box:fill-box;transform-origin:100% 100%;animation:catTail 2.2s ease-in-out infinite}
+.cat.walk .l1,.cat.walk .l3{animation:catLeg .4s ease-in-out infinite}
+.cat.walk .l2,.cat.walk .l4{animation:catLeg .4s ease-in-out infinite reverse}
+.cat .legs rect{transform-box:fill-box;transform-origin:50% 0}
+.cat.sit .legs{transform:translateY(-5px)}
+.cat .mw{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#fffaf2;color:#2a0b06;font:800 12px 'Baloo 2',system-ui;border-radius:10px;padding:1px 8px;opacity:0;transition:opacity .2s;white-space:nowrap;pointer-events:none}
+.cat.say .mw{opacity:1}
+@keyframes catLeg{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-22deg)}}
+@keyframes catTail{0%,100%{transform:rotate(0)}50%{transform:rotate(14deg)}}
+.walker{position:absolute;bottom:4px;left:-80px;width:72px;height:90px;padding:0;border:0;background:none;cursor:pointer;z-index:6;animation:walkAcross 9s linear forwards}
+.walker svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 3px rgba(0,0,0,.35))}
+.walker .bob{animation:bob .45s ease-in-out infinite}
+.walker .hit{transform-box:fill-box;transform-origin:0 100%;animation:hit .45s ease-in-out infinite}
+.walker .wtag{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#ffd24a;color:#2a0b06;font:800 12px 'Baloo 2',system-ui;border-radius:10px;padding:2px 8px;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+@keyframes walkAcross{from{left:-80px}to{left:calc(100% + 10px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes hit{0%,100%{transform:rotate(0)}50%{transform:rotate(-35deg)}}
+.adv{background:rgba(255,210,74,.10);border:1px solid rgba(255,210,74,.45);border-radius:16px;padding:10px 12px;margin:8px 0;text-align:left;display:flex;flex-direction:column;gap:8px}
+.adv .advH{font-size:15px;color:#ffd24a}
+.advIt{display:flex;align-items:center;gap:10px}
+.advT{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.advT small{opacity:.8;font-size:12px}
+.advT span{font-size:12px;opacity:.75}
+.advIt button{flex:none;border:0;border-radius:12px;background:#f5a836;color:#2a0b06;font:800 14px 'Baloo 2',system-ui;padding:8px 12px;cursor:pointer}
+.advIt button:disabled{background:rgba(255,255,255,.15);color:rgba(255,255,255,.6);cursor:default}
+.advN{font-size:12px;opacity:.7}
+
+.seaFx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:7}
+.seaFx span{position:absolute;top:-30px;animation:seaFall 3.4s linear forwards;opacity:.9;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.seaFx.kis span{color:#fff}.seaFx.yaz span,.seaFx.ramazan span{color:#ffd24a}
+@keyframes seaFall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(-30px,105vh) rotate(260deg);opacity:.2}}

@@ -2,10 +2,10 @@
    1) Gerçek kayıt varsa onu çalar: oyna/ses/liste.json içinde adı geçen dosyalar (ör. "kasik": "kasik.mp3").
    2) Yoksa sesi fiziksel modellerle anında üretir: cam çınlaması (çok tonlu), dolan bardağın yükselen perdesi,
       damlalar, kahvehane uğultusu, tavla zarı. Küçük bir oda yankısı hepsini aynı mekâna oturtur.
-   3) Müşteri sohbetleri için cihazın Türkçe sesli okumasını (Web Speech) kullanır. */
+   3) Ana sayfada küçük, sevimli bir melodi çalar (giriş müziği); Ramazan'da davulcu davulu üretir. */
 (function(){
   const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-  const Snd={ac:null,out:null,dry:null,wet:null,sfx:store.get('co-sfx',true),amb:store.get('co-amb',true),talk:store.get('co-talk',true),samples:{},ambOn:false};
+  const Snd={ac:null,out:null,dry:null,wet:null,sfx:store.get('co-sfx',true),amb:store.get('co-amb',true),talk:false,samples:{},ambOn:false};
   const R=(a,b)=>a+Math.random()*(b-a);
   function mkNoise(ac,brown){const n=ac.sampleRate*2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;if(brown){l=(l+.02*w)/1.02;d[i]=l*3.5}else d[i]=w}return b}
   function mkRoom(ac){const n=Math.floor(ac.sampleRate*.7),b=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++){const t=i/n;d[i]=(Math.random()*2-1)*Math.pow(1-t,3.2)*(i<ac.sampleRate*.012?.2:1)}}return b}
@@ -21,7 +21,7 @@
         buildPour();buildAmb();loadSamples();
       }
       if(Snd.ac.state==='suspended')Snd.ac.resume();
-      Voice.prime();
+      if(M.want){M.want=false;Snd.music(true)}
     }catch(e){}
   };
   const ok=()=>Snd.ac&&Snd.sfx&&Snd.ac.state==='running';
@@ -108,23 +108,55 @@
   Snd.spoon=()=>{if(!ok())return;const t=now();hiss(t,.14,.07,'bandpass',R(2500,3500),.8);modal(R(3000,3600),GLASS,.025,t+.12)};
   Snd.warn=()=>{if(!ok())return;const t=now();tone(660,t,.12,'triangle',.07);tone(520,t+.12,.18,'triangle',.07)};
   Snd.combo=n=>{if(!ok())return;const t=now(),b=[523,659,784];b.forEach((f,i)=>modal(f*2*(1+.06*Math.min(n,6)),BELL,.05,t+i*.07,.3))};
+  /* ---- giriş müziği: saz gibi çınlayan sevimli bir melodi, yumuşak bas ve hafif darbuka ---- */
+  const BPM=104,EI=60/BPM/2; /* sekizlik süresi */
+  const MEL=[ /* [nota(yarım ton, La=0), sekizlik sayısı] ; null = sus */
+    [7,1],[9,1],[11,2],[9,1],[7,1],[4,2], [7,1],[9,1],[7,1],[4,1],[2,4],
+    [4,1],[7,1],[9,2],[11,1],[14,1],[11,2], [9,1],[7,1],[9,1],[11,1],[7,4],
+    [14,1],[16,1],[14,2],[11,1],[9,1],[7,2], [9,1],[11,1],[9,1],[7,1],[4,4],
+    [2,1],[4,1],[7,2],[9,1],[7,1],[4,1],[2,1], [4,2],[2,1],[-1,1],[2,4]];
+  const BASS=[-5,-5,-10,-10,-5,-5,-3,-10]; /* her ölçüye bir kök (Sol, Re, Mi...) */
+  const M={on:false,timer:0,next:0,i:0,step:0,bar:0,g:null};
+  const hz=n=>440*Math.pow(2,(n-12)/12);
+  function pluck(f,t,dur,vol){const ac=Snd.ac,o=ac.createOscillator(),o2=ac.createOscillator(),e=ac.createGain(),lp=ac.createBiquadFilter();
+    o.type='triangle';o2.type='square';o.frequency.value=f;o2.frequency.value=f*2.003;lp.type='lowpass';lp.frequency.setValueAtTime(f*6,t);lp.frequency.exponentialRampToValueAtTime(f*1.5,t+dur);
+    const e2=ac.createGain();e2.gain.value=.12;e.gain.setValueAtTime(.0001,t);e.gain.exponentialRampToValueAtTime(vol,t+.008);e.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(lp);o2.connect(e2).connect(lp);lp.connect(e).connect(M.g);o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05)}
+  function softBass(f,t,dur){const ac=Snd.ac,o=ac.createOscillator(),e=ac.createGain();o.type='sine';o.frequency.value=f;e.gain.setValueAtTime(.0001,t);e.gain.exponentialRampToValueAtTime(.16,t+.02);e.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(e).connect(M.g);o.start(t);o.stop(t+dur+.05)}
+  function tap(t,hi,vol){const ac=Snd.ac,s=ac.createBufferSource(),f=ac.createBiquadFilter(),e=ac.createGain();s.buffer=Snd.noise;f.type=hi?'highpass':'bandpass';f.frequency.value=hi?3500:900;f.Q.value=1.5;
+    e.gain.setValueAtTime(vol,t);e.gain.exponentialRampToValueAtTime(.0001,t+(hi?.04:.09));s.connect(f).connect(e).connect(M.g);s.start(t,Math.random());s.stop(t+.12);
+    if(!hi){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(90,t+.08);g.gain.setValueAtTime(vol*1.4,t);g.gain.exponentialRampToValueAtTime(.0001,t+.12);o.connect(g).connect(M.g);o.start(t);o.stop(t+.14)}}
+  function schedule(){if(!M.on||!Snd.ac)return;const ac=Snd.ac;
+    while(M.next<ac.currentTime+.25){const t=M.next;
+      if(M.step===0){const [n,len]=MEL[M.i];if(n>-1)pluck(hz(n+12),t,EI*len*1.6+.15,.09);M.step=len;M.i=(M.i+1)%MEL.length}
+      const beat=M.bar%8; /* sekizlik sayacı (ölçü = 8 sekizlik) */
+      if(beat===0){softBass(hz(BASS[Math.floor(M.bar/8)%BASS.length]),t,EI*3.5);tap(t,false,.12)}
+      else if(beat===4){softBass(hz(BASS[Math.floor(M.bar/8)%BASS.length]+7),t,EI*2.5);tap(t,false,.08)}
+      else if(beat===3||beat===6)tap(t,true,.05);
+      M.step--;M.bar++;M.next+=EI}}
+  Snd.music=function(on){on=!!on&&Snd.sfx;if(on===M.on&&(on?M.g:1))return;
+    if(!Snd.ac){M.want=on;return}
+    const ac=Snd.ac,t=ac.currentTime;
+    if(on){M.on=true;if(!M.g){M.g=ac.createGain();M.g.connect(Snd.dry);const s=ac.createGain();s.gain.value=.15;M.g.connect(s).connect(Snd.wet)}
+      M.g.gain.cancelScheduledValues(t);M.g.gain.setValueAtTime(.0001,t);M.g.gain.exponentialRampToValueAtTime(.55,t+1.2);
+      M.next=t+.1;M.i=0;M.step=0;M.bar=0;clearInterval(M.timer);M.timer=setInterval(schedule,90)}
+    else{M.on=false;if(M.g){M.g.gain.cancelScheduledValues(t);M.g.gain.setTargetAtTime(.0001,t,.25)}setTimeout(()=>{if(!M.on)clearInterval(M.timer)},900)}};
+  Snd.musicWanted=()=>M.want;
+
+  /* ---- davulcu: davulun tok "güm"ü ve tokmağın "tek"i ---- */
+  function gum(t,v){const ac=Snd.ac,o=ac.createOscillator(),e=ac.createGain();o.frequency.setValueAtTime(95,t);o.frequency.exponentialRampToValueAtTime(48,t+.35);e.gain.setValueAtTime(.0001,t);e.gain.exponentialRampToValueAtTime(v,t+.006);e.gain.exponentialRampToValueAtTime(.0001,t+.5);o.connect(e).connect(bus(.35));o.start(t);o.stop(t+.55);hiss(t,.12,v*.35,'lowpass',500,1,200,.35)}
+  function tek(t,v){hiss(t,.035,v,'bandpass',2400,2.5,undefined,.3);hiss(t,.02,v*.6,'highpass',5000,1,undefined,.3)}
+  Snd.drum=function(bars=2){if(!ok())return;let t=now()+.05;const q=.2;
+    for(let b=0;b<bars;b++){gum(t,.5);tek(t+q,.14);tek(t+q*1.5,.1);gum(t+q*2,.42);tek(t+q*3,.14);gum(t+q*3.5,.3);t+=q*4}};
   Snd.win=()=>{if(!ok())return;const t=now();[523,659,784,1047,1319].forEach((f,i)=>modal(f,BELL,.07,t+i*.11,.3))};
   Snd.fail=()=>{if(!ok())return;const t=now();[392,330,262].forEach((f,i)=>tone(f,t+i*.16,.35,'triangle',.08))};
   Snd.fanfare=()=>{if(!ok())return;const t=now();[784,988,1175,1568].forEach((f,i)=>modal(f,BELL,.04,t+i*.08,.3))};
-  Snd.setSfx=v=>{Snd.sfx=v;store.set('co-sfx',v);if(!v)Snd.pour(0)};
+  Snd.setSfx=v=>{Snd.sfx=v;store.set('co-sfx',v);if(!v){Snd.pour(0);Snd.music(false)}};
   Snd.setAmb=v=>{Snd.amb=v;store.set('co-amb',v);Snd.ambient(Snd.ambOn)};
-  Snd.setTalk=v=>{Snd.talk=v;store.set('co-talk',v);if(!v)Voice.hush()};
+  Snd.setTalk=()=>{};
 
-  /* ---- sesli sohbet (cihazın Türkçe sesi) ---- */
-  const Voice={list:[],primed:false,busy:false,
-    load(){try{const all=speechSynthesis.getVoices();Voice.list=all.filter(v=>/^tr/i.test(v.lang))}catch(e){}},
-    has(){return 'speechSynthesis' in window&&Voice.list.length>0},
-    prime(){if(Voice.primed||!('speechSynthesis' in window))return;Voice.primed=true;Voice.load();try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='tr-TR';speechSynthesis.speak(u)}catch(e){}},
-    pickVoice(female){const L=Voice.list;if(!L.length)return null;const fem=L.filter(v=>/yelda|emel|filiz|seda|female|kadın|zeynep|ayşe/i.test(v.name)),mal=L.filter(v=>/tolga|cem|ahmet|male|erkek/i.test(v.name)&&!/female/i.test(v.name));return(female?fem[0]:mal[0])||L[0]},
-    say(text,o,cb){const est=900+text.length*60;let done=false;const fin=()=>{if(done)return;done=true;Voice.busy=false;cb&&cb()};
-      if(!Snd.talk||!Voice.has()){setTimeout(fin,est);return false}
-      try{const u=new SpeechSynthesisUtterance(text);u.lang='tr-TR';const v=Voice.pickVoice(o.female);if(v)u.voice=v;u.pitch=o.pitch;u.rate=o.rate;u.volume=o.vol||.85;u.onend=fin;u.onerror=fin;Voice.busy=true;speechSynthesis.speak(u);setTimeout(fin,est*2.2+1500)}catch(e){setTimeout(fin,est)}return true},
-    hush(){try{speechSynthesis.cancel()}catch(e){}Voice.busy=false}};
-  if('speechSynthesis' in window){Voice.load();try{speechSynthesis.onvoiceschanged=Voice.load}catch(e){}}
+  /* ---- sohbet: sesli okuma kaldırıldı, konuşmalar sadece balon olarak görünür ---- */
+  const Voice={busy:false,prime(){},has(){return false},hush(){Voice.busy=false},
+    say(text,o,cb){setTimeout(()=>cb&&cb(),900+text.length*60);return false}};
   window.Snd=Snd;window.Voice=Voice;
 })();
