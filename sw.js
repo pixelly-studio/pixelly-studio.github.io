@@ -1,5 +1,5 @@
 // Çay Ocağı — site ve oyun için çevrimdışı önbellek
-const V = 'cay-ocagi-site-v20';
+const V = 'cay-ocagi-site-v21';
 const CORE = ['./', 'index.html', 'site.css', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
   'oyna/', 'oyna/index.html', 'oyna/style.css', 'oyna/game.js', 'oyna/audio.js', 'gizlilik/',
   'site.js', 'fonts/baloo.css', 'fonts/baloo2-latin.woff2', 'fonts/baloo2-latin-ext.woff2'];
@@ -18,6 +18,6 @@ self.addEventListener('fetch', e => {
     fetch(e.request).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(V).then(c => c.put(e.request, copy)); }
       return res;
-    }).catch(() => caches.match(e.request).then(hit => hit || caches.match('oyna/index.html')))
+    }).catch(() => caches.match(e.request, { ignoreSearch: true }).then(hit => hit || caches.match('oyna/index.html')))
   );
 });
