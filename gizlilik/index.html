@@ -2,13 +2,14 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gizlilik · Çay Ocağı</title>
 <meta name="theme-color" content="#2a0b06">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/baloo.css">
 <link rel="stylesheet" href="../site.css">
 </head>
 <body>
@@ -42,7 +43,7 @@
   <h2>Üyelik, reklam, takip</h2>
   <p>Üyelik yok. Reklam, analitik ya da takip aracı kullanılmıyor. Bunlardan biri eklenirse bu sayfa güncellenir ve oyunda haber verilir.</p>
   <h2>Üçüncü taraflar</h2>
-  <p>Sayfadaki yazı tipi Google Fonts'tan yüklenir. Bu sırada tarayıcın Google sunucularına bağlanır ve Google, IP adresin gibi teknik bilgileri görebilir. Siteyi barındıran hizmet sağlayıcı da standart erişim kayıtları tutabilir.</p>
+  <p>Site ve oyun başka hiçbir sunucuya bağlanmaz: yazı tipi, sesler ve görseller sitenin kendisinden yüklenir. Siteyi barındıran hizmet sağlayıcı (GitHub Pages) standart erişim kayıtları tutabilir.</p>
   <h2>Android uygulaması</h2>
   <p>Google Play'deki uygulama bu web sitesindeki oyunu açar; yukarıda yazanların hepsi uygulama için de geçerlidir. Oyun ilk açılışta internetten yüklenir, sonra internetsiz de çalışır. İlerlemen yalnızca telefonunda saklanır, uygulamayı sildiğinde silinir. Uygulama konum, kişiler, kamera, mikrofon gibi hiçbir izin istemez. Google Play, uygulamayı indirdiğin için kendi gizlilik kurallarına göre bazı bilgileri işleyebilir; bu bize iletilmez.</p>
   <h2>Çocuklar</h2>
